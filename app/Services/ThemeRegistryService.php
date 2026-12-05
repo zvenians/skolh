@@ -32,7 +32,7 @@ class ThemeRegistryService
         $themes = $this->getAll();
         $valid = collect($themes)->firstWhere('slug', $slug);
 
-        if (!$valid || !$valid['isValid']) {
+        if (! $valid || ! $valid['isValid']) {
             return config('themes.default');
         }
 
@@ -63,7 +63,7 @@ class ThemeRegistryService
     {
         $themesPath = resource_path('js/themes');
 
-        if (!is_dir($themesPath)) {
+        if (! is_dir($themesPath)) {
             return [];
         }
 
@@ -96,23 +96,23 @@ class ThemeRegistryService
 
         $data = json_decode($raw, true);
 
-        if (!is_array($data) || !isset($data['slug'], $data['name'])) {
+        if (! is_array($data) || ! isset($data['slug'], $data['name'])) {
             return null;
         }
 
         $themeDir = dirname($manifestPath);
         $slug = $data['slug'];
-        $missingPages = $this->getMissingPages($themeDir);
+        $missingPages = $this->getMissingPages($themeDir, $data['inherits'] ?? null);
 
         $previewUrl = null;
-        if (!empty($data['preview'])) {
+        if (! empty($data['preview'])) {
             $previewFile = "{$themeDir}/{$data['preview']}";
             if (file_exists($previewFile)) {
                 $publicDir = public_path("themes/{$slug}");
                 $publicFile = "{$publicDir}/{$data['preview']}";
 
-                if (!file_exists($publicFile)) {
-                    if (!is_dir($publicDir)) {
+                if (! file_exists($publicFile)) {
+                    if (! is_dir($publicDir)) {
                         mkdir($publicDir, 0755, true);
                     }
                     copy($previewFile, $publicFile);
@@ -140,13 +140,14 @@ class ThemeRegistryService
      *
      * @return array<int, string>
      */
-    private function getMissingPages(string $themeDir): array
+    private function getMissingPages(string $themeDir, ?string $inherits): array
     {
         $required = config('themes.required_pages', []);
         $missing = [];
 
         foreach ($required as $page) {
-            if (!file_exists("{$themeDir}/pages/{$page}.tsx")) {
+            if (! file_exists("{$themeDir}/pages/{$page}.tsx")
+                && ! ($inherits === config('themes.fallback') && file_exists(resource_path("js/themes/{$inherits}/pages/{$page}.tsx")))) {
                 $missing[] = $page;
             }
         }

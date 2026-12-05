@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\SiteSetting;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
+use Database\Seeders\YpabBrandingSeeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Throwable;
@@ -21,6 +22,7 @@ class InstallerService
         return DB::transaction(function () use ($data) {
             // Jalankan RolePermissionSeeder terlebih dahulu agar role tersedia
             (new RolePermissionSeeder)->run();
+            (new YpabBrandingSeeder)->run();
 
             $user = User::create([
                 'name' => $data['name'],

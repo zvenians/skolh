@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Resources\AlumniResource;
 use App\Http\Resources\TestimonialResource;
 use App\Models\Agenda;
+use App\Models\Announcement;
 use App\Models\Article;
+use App\Models\Extracurricular;
 use App\Models\Facility;
+use App\Models\GalleryAlbum;
 use App\Models\Testimonial;
 use App\Repositories\Contracts\AlumniRepositoryInterface;
 use App\Repositories\Contracts\CurriculumRepositoryInterface;
@@ -93,6 +96,11 @@ class WelcomeController extends Controller
             'facilitiesTotal' => $facilitiesTotal,
             'articles' => $articles,
             'articlesTotal' => $articlesTotal,
+            'announcements' => Announcement::active()
+                ->where('published_at', '<=', now())
+                ->latest('published_at')->limit(3)->get(['slug', 'title']),
+            'hasGallery' => GalleryAlbum::published()->whereHas('images')->exists(),
+            'hasExtracurriculars' => Extracurricular::active()->exists(),
             'curricula' => $curricula,
             'testimonials' => TestimonialResource::collection($testimonials),
             'alumni' => AlumniResource::collection($alumni),
