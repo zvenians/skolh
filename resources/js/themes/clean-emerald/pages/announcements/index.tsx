@@ -34,15 +34,15 @@ const AnnouncementIndex = ({ announcements }: Props) => {
 
     return (
         <>
-            <Head title="Pengumuman - SDIT Al-Aziz">
+            <Head title="Pengumuman - YPAB">
                 <meta
                     name="description"
-                    content="Informasi dan pengumuman resmi dari SDIT Al-Aziz."
+                    content="Informasi dan pengumuman resmi dari YPAB."
                 />
-                <meta property="og:title" content="Pengumuman - SDIT Al-Aziz" />
+                <meta property="og:title" content="Pengumuman - YPAB" />
                 <meta
                     property="og:description"
-                    content="Informasi dan pengumuman resmi dari SDIT Al-Aziz."
+                    content="Informasi dan pengumuman resmi dari YPAB."
                 />
                 <meta property="og:type" content="website" />
                 <link rel="canonical" href={announcementIndex.url()} />

@@ -41,7 +41,7 @@ const AdminRolesIndex = ({ roles, stats }: Props) => {
         if (!deletingRole) {
             return;
         }
-        router.delete(RoleController.destroy.url({ role: deletingRole.id }), {
+        router.delete(RoleController.destroy.url({ role: String(deletingRole.id) }), {
             onSuccess: () => setDeletingRole(null),
         });
     };

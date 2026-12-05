@@ -17,7 +17,7 @@ const AdminRolesEdit = ({ role, grouped_permissions }: Props) => {
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        form.put(RoleController.update.url({ role: role.id }));
+        form.put(RoleController.update.url({ role: String(role.id) }));
     };
 
     return (

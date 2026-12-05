@@ -22,7 +22,7 @@ export const roleColumns = ({
             icon: <Pencil />,
             onClick: (role) => {
                 window.location.href = RoleController.edit.url({
-                    role: role.id,
+                    role: String(role.id),
                 });
             },
         },

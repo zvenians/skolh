@@ -4,21 +4,18 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        {{-- Default SEO meta tags (overridden per-page via Inertia Head) --}}
-        <meta name="description" content="SDIT Al-Aziz - Sekolah Dasar Islam Terpadu. Pendidikan berkualitas berbasis nilai-nilai Islam untuk generasi unggul.">
+        @php
+            $identity = data_get($page, 'props.siteConfig.identity', []);
+            $siteName = $identity['name'] ?? config('ypab.name');
+        @endphp
         <meta name="robots" content="index, follow">
 
         {{-- Open Graph defaults --}}
-        <meta property="og:site_name" content="{{ config('app.name', 'SDIT Al-Aziz') }}">
+        <meta property="og:site_name" content="{{ $siteName }}">
         <meta property="og:locale" content="id_ID">
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="{{ config('app.name', 'SDIT Al-Aziz') }} - Sekolah Dasar Islam Terpadu">
-        <meta property="og:description" content="Pendidikan berkualitas berbasis nilai-nilai Islam untuk generasi unggul.">
 
         {{-- Twitter Card defaults --}}
         <meta name="twitter:card" content="summary">
-        <meta name="twitter:title" content="{{ config('app.name', 'SDIT Al-Aziz') }} - Sekolah Dasar Islam Terpadu">
-        <meta name="twitter:description" content="Pendidikan berkualitas berbasis nilai-nilai Islam untuk generasi unggul.">
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>
@@ -46,9 +43,9 @@
             }
         </style>
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        @if (!empty($identity['favicon_url']))
+            <link rel="icon" href="{{ $identity['favicon_url'] }}">
+        @endif
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
@@ -65,6 +62,10 @@
             $componentPath = $isThemePage
                 ? "resources/js/themes/{$activeTheme}/pages/{$component}.tsx"
                 : "resources/js/pages/{$component}.tsx";
+            if ($isThemePage && !file_exists(base_path($componentPath))) {
+                $fallback = config('themes.fallback');
+                $componentPath = "resources/js/themes/{$fallback}/pages/{$component}.tsx";
+            }
         @endphp
         @vite(['resources/css/app.css', 'resources/js/app.tsx', $componentPath])
         <x-inertia::head>

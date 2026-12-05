@@ -13,15 +13,15 @@ interface Props {
 const CurriculumIndex = ({ curricula }: Props) => {
     return (
         <>
-            <Head title="Kurikulum - SDIT Al-Aziz">
+            <Head title="Kurikulum - YPAB">
                 <meta
                     name="description"
-                    content="Kurikulum komprehensif SDIT Al-Aziz untuk membentuk generasi unggul berakhlak mulia."
+                    content="Kurikulum komprehensif YPAB untuk membentuk generasi unggul berakhlak mulia."
                 />
-                <meta property="og:title" content="Kurikulum - SDIT Al-Aziz" />
+                <meta property="og:title" content="Kurikulum - YPAB" />
                 <meta
                     property="og:description"
-                    content="Kurikulum komprehensif SDIT Al-Aziz untuk membentuk generasi unggul berakhlak mulia."
+                    content="Kurikulum komprehensif YPAB untuk membentuk generasi unggul berakhlak mulia."
                 />
                 <meta property="og:type" content="website" />
                 <link rel="canonical" href={curriculumIndex.url()} />

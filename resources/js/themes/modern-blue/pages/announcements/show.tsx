@@ -45,7 +45,7 @@ const AnnouncementShow = ({ announcement, latest, related }: Props) => {
                 <meta name="description" content={excerpt} />
                 <meta
                     property="og:title"
-                    content={`${announcement.title} - SDIT Al-Aziz`}
+                    content={`${announcement.title} - YPAB`}
                 />
                 <meta property="og:description" content={excerpt} />
                 <meta property="og:type" content="article" />
@@ -223,7 +223,7 @@ const AnnouncementShow = ({ announcement, latest, related }: Props) => {
                         dateModified: announcement.updated_at,
                         publisher: {
                             '@type': 'Organization',
-                            name: siteConfig?.identity?.name ?? 'SDIT Al-Aziz',
+                            name: siteConfig?.identity?.name ?? 'YPAB',
                         },
                     }),
                 }}

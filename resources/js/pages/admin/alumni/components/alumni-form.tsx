@@ -71,7 +71,7 @@ const AlumniForm = ({
                     label="Angkatan"
                     value={data.batch}
                     onChange={(e) => setData('batch', e.target.value)}
-                    placeholder="Contoh: Angkatan ke-5 SDIT Al-Aziz"
+                    placeholder="Contoh: Angkatan ke-5 YPAB"
                     error={errors.batch}
                     required
                 />

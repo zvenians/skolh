@@ -1,0 +1,7 @@
+{
+    "name": "YPAB",
+    "slug": "ypab",
+    "version": "1.0.0",
+    "description": "Modern Adventist Education",
+    "inherits": "clean-emerald"
+}

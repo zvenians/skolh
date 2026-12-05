@@ -45,7 +45,7 @@ const CtaSection = ({
                     label="Subjudul"
                     value={data.subtitle ?? ''}
                     onChange={(e) => update('subtitle', e.target.value)}
-                    placeholder="cth: Sekolah Dasar Islam Terpadu"
+                    placeholder="cth: Pendidikan Advent di Balikpapan"
                     error={errors['cta.subtitle']}
                 />
 

@@ -21,11 +21,11 @@ const FacilityShow = ({ facility, others }: Props) => {
 
     return (
         <>
-            <Head title={`${facility.title} - SDIT Al-Aziz`}>
+            <Head title={`${facility.title} - YPAB`}>
                 <meta name="description" content={facility.description} />
                 <meta
                     property="og:title"
-                    content={`${facility.title} - SDIT Al-Aziz`}
+                    content={`${facility.title} - YPAB`}
                 />
                 <meta
                     property="og:description"
@@ -164,7 +164,7 @@ const FacilityShow = ({ facility, others }: Props) => {
                             : {}),
                         containedInPlace: {
                             '@type': 'EducationalOrganization',
-                            name: siteConfig?.identity?.name ?? 'SDIT Al-Aziz',
+                            name: siteConfig?.identity?.name ?? 'YPAB',
                         },
                     }),
                 }}

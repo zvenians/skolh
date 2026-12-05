@@ -51,6 +51,7 @@ export type FeatureCard = {
 export type SiteAbout = {
     heading: string;
     content: string;
+    plain_content?: string;
     feature_cards: FeatureCard[];
     mascot_image_url: string | null;
 };
@@ -114,7 +115,17 @@ export type SiteCta = {
     button_href: string | null;
 };
 
+export type EducationUnit = {
+    level: string;
+    name: string;
+    npsn: string;
+    email: string | null;
+    url: string;
+};
+
 export type SiteConfig = {
+    units?: EducationUnit[];
+    foundation?: { npyp: string; founded: string };
     identity: SiteIdentity;
     social: SiteSocial;
     navigation: SiteNavigation;
