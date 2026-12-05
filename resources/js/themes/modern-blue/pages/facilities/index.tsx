@@ -13,18 +13,18 @@ interface Props {
 const FacilityIndex = ({ facilities }: Props) => {
     return (
         <>
-            <Head title="Fasilitas Sekolah - SDIT Al-Aziz">
+            <Head title="Fasilitas Sekolah - YPAB">
                 <meta
                     name="description"
-                    content="Fasilitas lengkap dan modern SDIT Al-Aziz untuk mendukung proses belajar mengajar yang optimal."
+                    content="Fasilitas lengkap dan modern YPAB untuk mendukung proses belajar mengajar yang optimal."
                 />
                 <meta
                     property="og:title"
-                    content="Fasilitas Sekolah - SDIT Al-Aziz"
+                    content="Fasilitas Sekolah - YPAB"
                 />
                 <meta
                     property="og:description"
-                    content="Fasilitas lengkap dan modern SDIT Al-Aziz untuk mendukung proses belajar mengajar yang optimal."
+                    content="Fasilitas lengkap dan modern YPAB untuk mendukung proses belajar mengajar yang optimal."
                 />
                 <meta property="og:type" content="website" />
                 <link rel="canonical" href={facilityIndex.url()} />

@@ -21,7 +21,7 @@ const ArticlesShow = ({ article, others }: Props) => {
 
     return (
         <>
-            <Head title={`${article.title} - SDIT Al-Aziz`}>
+            <Head title={`${article.title} - YPAB`}>
                 <meta
                     name="description"
                     content={
@@ -32,7 +32,7 @@ const ArticlesShow = ({ article, others }: Props) => {
                     property="og:title"
                     content={
                         article.seo?.meta_title ??
-                        `${article.title} - SDIT Al-Aziz`
+                        `${article.title} - YPAB`
                     }
                 />
                 <meta
@@ -243,7 +243,7 @@ const ArticlesShow = ({ article, others }: Props) => {
                             : {}),
                         publisher: {
                             '@type': 'EducationalOrganization',
-                            name: siteConfig?.identity?.name ?? 'SDIT Al-Aziz',
+                            name: siteConfig?.identity?.name ?? 'YPAB',
                         },
                     }),
                 }}

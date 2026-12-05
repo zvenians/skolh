@@ -13,15 +13,15 @@ interface Props {
 const MajorIndex = ({ majors }: Props) => {
     return (
         <>
-            <Head title="Jurusan - SDIT Al-Aziz">
+            <Head title="Jurusan - YPAB">
                 <meta
                     name="description"
-                    content="Daftar jurusan di SDIT Al-Aziz untuk mendukung pengembangan minat dan bakat siswa."
+                    content="Daftar jurusan di YPAB untuk mendukung pengembangan minat dan bakat siswa."
                 />
-                <meta property="og:title" content="Jurusan - SDIT Al-Aziz" />
+                <meta property="og:title" content="Jurusan - YPAB" />
                 <meta
                     property="og:description"
-                    content="Daftar jurusan di SDIT Al-Aziz untuk mendukung pengembangan minat dan bakat siswa."
+                    content="Daftar jurusan di YPAB untuk mendukung pengembangan minat dan bakat siswa."
                 />
                 <meta property="og:type" content="website" />
                 <link rel="canonical" href={majorIndex.url()} />

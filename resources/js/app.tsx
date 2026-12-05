@@ -1,16 +1,15 @@
 import { createInertiaApp } from '@inertiajs/react';
 import type { ResolvedComponent } from '@inertiajs/react';
-import type { Page } from '@inertiajs/core';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
-import GuestLayoutProxy from '@/lib/theme-layout-proxy';
 import InstallLayout from '@/layouts/install-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import SiteSettingsLayout from '@/layouts/site-settings-layout';
+import GuestLayoutProxy from '@/lib/theme-layout-proxy';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'YPAB';
 
 const themePages = import.meta.glob('./themes/*/pages/**/*.tsx');
 const adminPages = import.meta.glob('./pages/**/*.tsx');
@@ -52,16 +51,18 @@ createInertiaApp({
         const fallbackKey = `./themes/clean-emerald/pages/${name}.tsx`;
 
         if (themePages[fallbackKey]) {
-            console.warn(
-                `[theme] Page "${name}" not found in theme "${activeTheme}", falling back to clean-emerald.`,
-            );
+            if (activeTheme !== 'ypab') {
+console.warn(
+                    `[theme] Page "${name}" not found in theme "${activeTheme}", falling back to clean-emerald.`,
+                );
+}
 
             return themePages[fallbackKey]() as Promise<ResolvedComponent>;
         }
 
         throw new Error(`Page not found in any theme: ${name}`);
     },
-    layout: (name, page: Page) => {
+    layout: (name) => {
         switch (true) {
             case name === 'install':
                 return InstallLayout;

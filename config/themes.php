@@ -4,7 +4,8 @@ return [
     /*
      * Tema default yang digunakan sebagai fallback jika tema aktif tidak ditemukan.
      */
-    'default' => 'clean-emerald',
+    'default' => 'ypab',
+    'fallback' => 'clean-emerald',
 
     /*
      * Daftar komponen halaman yang wajib ada di setiap tema.

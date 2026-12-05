@@ -105,7 +105,7 @@ const SiteIdentityPage = ({ identity, social, logoUrl, faviconUrl }: Props) => {
                                         id="name"
                                         value={data.name}
                                         onChange={(e) => setData('name', e.target.value)}
-                                        placeholder="SDIT Al-Aziz"
+                                        placeholder="YPAB"
                                     />
                                     {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
                                 </div>
@@ -115,7 +115,7 @@ const SiteIdentityPage = ({ identity, social, logoUrl, faviconUrl }: Props) => {
                                         id="tagline"
                                         value={data.tagline}
                                         onChange={(e) => setData('tagline', e.target.value)}
-                                        placeholder="Sekolah Dasar Islam Terpadu"
+                                        placeholder="Pendidikan Advent di Balikpapan"
                                     />
                                     {errors.tagline && <p className="text-sm text-destructive">{errors.tagline}</p>}
                                 </div>
@@ -146,7 +146,7 @@ const SiteIdentityPage = ({ identity, social, logoUrl, faviconUrl }: Props) => {
                                             type="email"
                                             value={data.email}
                                             onChange={(e) => setData('email', e.target.value)}
-                                            placeholder="info@sditalaziz.sch.id"
+                                            placeholder="nama@sekolah.sch.id"
                                         />
                                         {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
                                     </div>

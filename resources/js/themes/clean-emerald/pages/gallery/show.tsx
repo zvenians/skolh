@@ -10,7 +10,7 @@ interface Props {
 
 const GalleryShow = ({ album }: Props) => {
     const { siteConfig } = usePage<{ siteConfig: SiteConfig | null }>().props;
-    const schoolName = siteConfig?.identity?.name ?? 'SDIT Al-Aziz';
+    const schoolName = siteConfig?.identity?.name ?? 'YPAB';
 
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 

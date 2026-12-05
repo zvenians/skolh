@@ -9,7 +9,7 @@ interface Props {
 
 const GalleryIndex = ({ albums }: Props) => {
     const { siteConfig } = usePage<{ siteConfig: SiteConfig | null }>().props;
-    const schoolName = siteConfig?.identity?.name ?? 'SDIT Al-Aziz';
+    const schoolName = siteConfig?.identity?.name ?? 'YPAB';
 
     return (
         <>

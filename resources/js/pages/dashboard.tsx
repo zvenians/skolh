@@ -141,7 +141,7 @@ const Dashboard = () => {
                         <div className="relative hidden h-52 w-48 lg:block">
                             <img
                                 src="/images/cta-student.png"
-                                alt="Siswa SDIT Al-Aziz"
+                                alt="Siswa YPAB"
                                 className="absolute right-4 bottom-0 h-60 w-auto object-contain object-bottom drop-shadow-lg"
                             />
                         </div>

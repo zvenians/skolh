@@ -32,11 +32,11 @@ const CurriculaShow = ({ curriculum, others }: Props) => {
 
     return (
         <>
-            <Head title={`${curriculum.name} - SDIT Al-Aziz`}>
+            <Head title={`${curriculum.name} - YPAB`}>
                 <meta name="description" content={excerpt} />
                 <meta
                     property="og:title"
-                    content={`${curriculum.name} - SDIT Al-Aziz`}
+                    content={`${curriculum.name} - YPAB`}
                 />
                 <meta property="og:description" content={excerpt} />
                 <meta property="og:type" content="article" />
@@ -168,7 +168,7 @@ const CurriculaShow = ({ curriculum, others }: Props) => {
                         dateModified: curriculum.updated_at,
                         publisher: {
                             '@type': 'Organization',
-                            name: siteConfig?.identity?.name ?? 'SDIT Al-Aziz',
+                            name: siteConfig?.identity?.name ?? 'YPAB',
                         },
                     }),
                 }}

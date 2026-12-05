@@ -20,11 +20,11 @@ const MajorShow = ({ major, others }: Props) => {
 
     return (
         <>
-            <Head title={`${major.title} - SDIT Al-Aziz`}>
+            <Head title={`${major.title} - YPAB`}>
                 <meta name="description" content={major.description} />
                 <meta
                     property="og:title"
-                    content={`${major.title} - SDIT Al-Aziz`}
+                    content={`${major.title} - YPAB`}
                 />
                 <meta property="og:description" content={major.description} />
                 <meta property="og:type" content="article" />
@@ -146,7 +146,7 @@ const MajorShow = ({ major, others }: Props) => {
                             : {}),
                         provider: {
                             '@type': 'EducationalOrganization',
-                            name: siteConfig?.identity?.name ?? 'SDIT Al-Aziz',
+                            name: siteConfig?.identity?.name ?? 'YPAB',
                         },
                     }),
                 }}
